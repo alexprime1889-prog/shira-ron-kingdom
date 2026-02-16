@@ -14,7 +14,7 @@
 
         body {
             font-family: 'Heebo', sans-serif;
-            overflow-x: hidden;
+            overflow: hidden;
             background: #1a0f0a;
         }
 
@@ -80,7 +80,7 @@
             50% { opacity: 1; }
         }
 
-        /* Dust Particles */
+        /* Particles */
         .particles {
             position: fixed;
             top: 0;
@@ -107,257 +107,196 @@
             100% { transform: translateY(-100px) translateX(100px); opacity: 0; }
         }
 
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
+        /* Slideshow Container */
+        .slideshow-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
             display: flex;
-            flex-direction: column;
             justify-content: center;
             align-items: center;
-            text-align: center;
-            padding: 20px;
-            position: relative;
-        }
-
-        .crown {
-            font-size: 80px;
-            margin-bottom: 20px;
-            animation: float-crown 3s ease-in-out infinite;
-        }
-
-        @keyframes float-crown {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
-        }
-
-        .hero h1 {
-            font-size: clamp(2rem, 8vw, 5rem);
-            color: #ffd700;
-            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
-            margin-bottom: 20px;
-            font-weight: 900;
-            letter-spacing: 2px;
-        }
-
-        .hero .subtitle {
-            font-size: clamp(1.2rem, 4vw, 2rem);
-            color: #fff;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-            margin-bottom: 30px;
-        }
-
-        .prince-princess {
-            display: flex;
-            gap: 40px;
-            margin: 30px 0;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .royal-card {
-            background: rgba(255,255,255,0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 30px;
-            text-align: center;
-            border: 2px solid rgba(255,215,0,0.3);
-            animation: glow 3s ease-in-out infinite;
-        }
-
-        @keyframes glow {
-            0%, 100% { box-shadow: 0 0 20px rgba(255,215,0,0.3); }
-            50% { box-shadow: 0 0 40px rgba(255,215,0,0.6); }
-        }
-
-        .royal-card .emoji {
-            font-size: 60px;
-            margin-bottom: 10px;
-        }
-
-        .royal-card h3 {
-            color: #ffd700;
-            font-size: 1.8rem;
-            margin-bottom: 5px;
-        }
-
-        .royal-card p {
-            color: #fff;
-            font-size: 1.1rem;
-        }
-
-        /* Audio Button */
-        .audio-btn {
-            background: linear-gradient(135deg, #ffd700, #ff8c00);
-            border: none;
-            padding: 20px 50px;
-            font-size: 1.3rem;
-            color: #3d2817;
-            border-radius: 50px;
-            cursor: pointer;
-            font-weight: 700;
-            margin-top: 30px;
-            transition: all 0.3s;
-            box-shadow: 0 10px 30px rgba(255,215,0,0.4);
-        }
-
-        .audio-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 15px 40px rgba(255,215,0,0.6);
-        }
-
-        /* Gallery Section */
-        .gallery-section {
-            padding: 80px 20px;
-            background: linear-gradient(180deg, transparent, rgba(61,40,23,0.8));
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: clamp(2rem, 5vw, 3.5rem);
-            color: #ffd700;
-            margin-bottom: 50px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        }
-
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .gallery-item {
-            position: relative;
-            border-radius: 20px;
             overflow: hidden;
-            aspect-ratio: 1;
-            cursor: pointer;
-            transition: transform 0.3s;
-            border: 3px solid rgba(255,215,0,0.3);
         }
 
-        .gallery-item:hover {
-            transform: scale(1.03);
+        /* Slides */
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out, transform 6s ease-out;
+            transform: scale(1);
         }
 
-        .gallery-item img {
+        .slide.active {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        .slide img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.5s;
         }
 
-        .gallery-item:hover img {
-            transform: scale(1.1);
-        }
-
-        .gallery-overlay {
+        /* Overlay for text */
+        .slide-overlay {
             position: absolute;
             bottom: 0;
             left: 0;
             right: 0;
             background: linear-gradient(transparent, rgba(0,0,0,0.8));
-            padding: 30px 20px 20px;
+            padding: 100px 40px 40px;
+            text-align: center;
             transform: translateY(100%);
-            transition: transform 0.3s;
+            transition: transform 0.5s ease;
         }
 
-        .gallery-item:hover .gallery-overlay {
+        .slide.active .slide-overlay {
             transform: translateY(0);
         }
 
-        .gallery-overlay p {
+        .slide-overlay h2 {
             color: #ffd700;
-            font-size: 1.2rem;
-            font-weight: 700;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
         }
 
-        /* Story Section */
-        .story-section {
-            padding: 80px 20px;
-            background: rgba(0,0,0,0.3);
-        }
-
-        .story-container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: rgba(255,255,255,0.05);
-            backdrop-filter: blur(10px);
-            border-radius: 30px;
-            padding: 50px;
-            border: 2px solid rgba(255,215,0,0.2);
-        }
-
-        .story-text {
+        .slide-overlay p {
             color: #fff;
             font-size: 1.3rem;
-            line-height: 2;
-            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
         }
 
-        .story-text p {
-            margin-bottom: 20px;
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 40px;
-            background: rgba(0,0,0,0.5);
+        /* Navigation Arrows */
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,215,0,0.3);
+            border: 2px solid #ffd700;
             color: #ffd700;
-        }
-
-        /* Lightbox */
-        .lightbox {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.95);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .lightbox.active {
+            font-size: 2rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s;
             display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .lightbox img {
-            max-width: 90%;
-            max-height: 90%;
-            border-radius: 10px;
-            border: 5px solid #ffd700;
+        .nav-arrow:hover {
+            background: rgba(255,215,0,0.6);
+            transform: translateY(-50%) scale(1.1);
         }
 
-        .lightbox-close {
+        .nav-prev { left: 20px; }
+        .nav-next { right: 20px; }
+
+        /* Dots Indicator */
+        .dots-container {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .dot.active {
+            background: #ffd700;
+            transform: scale(1.3);
+            border-color: #fff;
+        }
+
+        /* Play/Pause Button */
+        .play-pause {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255,215,0,0.3);
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            font-size: 1.5rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s;
+        }
+
+        .play-pause:hover {
+            background: rgba(255,215,0,0.6);
+        }
+
+        /* Audio Button */
+        .audio-btn {
             position: absolute;
             top: 20px;
             right: 20px;
-            font-size: 40px;
+            background: rgba(255,215,0,0.3);
+            border: 2px solid #ffd700;
             color: #ffd700;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 30px;
             cursor: pointer;
-            background: none;
-            border: none;
+            z-index: 10;
+            transition: all 0.3s;
+            font-family: 'Heebo', sans-serif;
+            font-weight: 700;
+        }
+
+        .audio-btn:hover {
+            background: rgba(255,215,0,0.6);
+            transform: scale(1.05);
+        }
+
+        /* Title Overlay */
+        .title-overlay {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            z-index: 10;
+        }
+
+        .title-overlay h1 {
+            color: #ffd700;
+            font-size: 2rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+            margin-bottom: 5px;
+        }
+
+        .title-overlay p {
+            color: #fff;
+            font-size: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
         }
 
         /* Responsive */
         @media (max-width: 768px) {
-            .gallery {
-                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-                gap: 15px;
-            }
-            
-            .story-container {
-                padding: 30px 20px;
-            }
-            
-            .royal-card {
-                padding: 20px;
-            }
+            .slide-overlay h2 { font-size: 1.8rem; }
+            .slide-overlay p { font-size: 1rem; }
+            .nav-arrow { width: 45px; height: 45px; font-size: 1.5rem; }
+            .title-overlay h1 { font-size: 1.5rem; }
         }
     </style>
 </head>
@@ -368,70 +307,29 @@
     <div class="stars" id="stars"></div>
     <div class="particles" id="particles"></div>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="crown">👑</div>
-        <h1>הממלכה הקסומה</h1>
-        <p class="subtitle">סיפורו של הנסיך רון והנסיכה שירה</p>
-        
-        <div class="prince-princess">
-            <div class="royal-card">
-                <div class="emoji">🤴</div>
-                <h3>נסיך רון</h3>
-                <p>בן 3.5, אמיץ ומלא שמחה</p>
-            </div>
-            <div class="royal-card">
-                <div class="emoji">👸</div>
-                <h3>נסיכה שירה</h3>
-                <p>בת כמעט 3, חכמה ויפה</p>
-            </div>
-        </div>
-
-        <button class="audio-btn" onclick="playStory()">
-            🎵 האזן לסיפור (עברית)
-        </button>
-    </section>
-
-    <!-- Story Section -->
-    <section class="story-section">
-        <h2 class="section-title">✨ הסיפור שלנו ✨</h2>
-        <div class="story-container">
-            <div class="story-text">
-                <p>בארץ רחוקה, בממלכה הקסומה של הסוואנה, גרו שני ילדים מיוחדים.</p>
-                
-                <p>רון, הנסיך האמיץ, אהב לחקור את העולם עם כדור המשחק שלו. הוא היה חזק ונדיב, תמיד מוכן לעזור לחברים.</p>
-                
-                <p>שירה, הנסיכה היפה, אהבה לרקוד בפרחים ולשחק בקסם של הטבע. היא הייתה חכמה וטובת לב.</p>
-                
-                <p>יחד הם חיו בשמחה ובאהבה, מלווים על ידי אמא אילנה ואבא עמית.</p>
-                
-                <p>כל יום היה הרפתקה חדשה - בין אם זה ליד המפל המהמם, ביער הקסום, או פשוט לשחק יחד בקנייה.</p>
-                
-                <p>זוהי הממלכה של רון ושירה - מקום שבו האהבה תמיד מנצחת! 🦁👑</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Gallery Section -->
-    <section class="gallery-section">
-        <h2 class="section-title">📸 רגעים קסומים 📸</h2>
-        <div class="gallery" id="gallery">
-            <!-- Images will be loaded here -->
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <p>❤️ עם אהבה עבור רון ושירה ❤️</p>
-        <p>מאמא אילנה ואבא עמית</p>
-        <p style="margin-top: 10px; font-size: 0.9rem;">נוצר על ידי סבא אלכס וג'ורג' 🤖</p>
-    </footer>
-
-    <!-- Lightbox -->
-    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-        <button class="lightbox-close">×</button>
-        <img src="" alt="Gallery Image" id="lightbox-img">
+    <!-- Title -->
+    <div class="title-overlay">
+        <h1>👑 הממלכה הקסומה 👑</h1>
+        <p>נסיך רון ונסיכה שירה</p>
     </div>
+
+    <!-- Audio Button -->
+    <button class="audio-btn" onclick="toggleAudio()">🎵 השמע סיפור</button>
+
+    <!-- Slideshow -->
+    <div class="slideshow-container" id="slideshow">
+        <!-- Slides will be generated by JS -->
+    </div>
+
+    <!-- Navigation -->
+    <button class="nav-arrow nav-prev" onclick="prevSlide()">❮</button>
+    <button class="nav-arrow nav-next" onclick="nextSlide()">❯</button>
+
+    <!-- Dots -->
+    <div class="dots-container" id="dots"></div>
+
+    <!-- Play/Pause -->
+    <button class="play-pause" onclick="togglePlay()" id="playBtn">⏸</button>
 
     <script>
         // Create stars
@@ -456,83 +354,145 @@
             particlesContainer.appendChild(particle);
         }
 
-        // Gallery images configuration
-        const images = [
-            { src: 'photo1.jpg', caption: 'נסיכה שירה באורות הקסומים ✨' },
-            { src: 'photo2.jpg', caption: 'נסיכה שירה בערב מושלם 🌟' },
-            { src: 'photo3.jpg', caption: 'רון ושירה יחד 💕' },
-            { src: 'photo4.jpg', caption: 'נסיכה שירה המהממת 👸' },
-            { src: 'photo5.jpg', caption: 'שני הילדים המקסימים 👫' },
-            { src: 'photo6.jpg', caption: 'נשיקה באהבה 💋' },
-            { src: 'photo7.jpg', caption: 'ילדים על הדשא 🌿' },
-            { src: 'photo8.jpg', caption: 'נשיקה מתוקה ביותר 💕' },
-            { src: 'photo9.jpg', caption: 'יופי של טבע 🌸' },
-            { src: 'photo10.jpg', caption: 'הרפתקה בטבע 🌲' },
-            { src: 'photo11.jpg', caption: 'נסיכה שירה עם פרח 🌺' },
-            { src: 'photo12.jpg', caption: 'רון עם הכדור שלו ⚽' },
-            { src: 'photo13.jpg', caption: 'שירה בדרך הקסומה 🛤️' }
+        // Photo data with Hebrew captions
+        const photos = [
+            { file: 'photo1.jpg', caption: 'נסיכה שירה באורות הקסומים ✨' },
+            { file: 'photo2.jpg', caption: 'נסיכה שירה בערב מושלם 🌟' },
+            { file: 'photo3.jpg', caption: 'רון ושירה יחד 💕' },
+            { file: 'photo4.jpg', caption: 'נסיכה שירה המהממת 👸' },
+            { file: 'photo5.jpg', caption: 'שני הילדים המקסימים 👫' },
+            { file: 'photo6.jpg', caption: 'נשיקה באהבה 💋' },
+            { file: 'photo7.jpg', caption: 'ילדים על הדשא 🌿' },
+            { file: 'photo8.jpg', caption: 'נשיקה מתוקה ביותר 💕' },
+            { file: 'photo9.jpg', caption: 'יופי של טבע 🌸' },
+            { file: 'photo10.jpg', caption: 'הרפתקה בטבע 🌲' },
+            { file: 'photo11.jpg', caption: 'נסיכה שירה עם פרח 🌺' },
+            { file: 'photo12.jpg', caption: 'רון עם הכדור שלו ⚽' },
+            { file: 'photo13.jpg', caption: 'שירה בדרך הקסומה 🛤️' }
         ];
 
-        // Load gallery
-        const gallery = document.getElementById('gallery');
-        images.forEach((img, index) => {
-            const item = document.createElement('div');
-            item.className = 'gallery-item';
-            item.innerHTML = `
-                <img src="${img.src}" alt="${img.caption}" onerror="this.src='https://via.placeholder.com/400x400/3d2817/ffd700?text=✨'" onclick="openLightbox('${img.src}')">
-                <div class="gallery-overlay">
-                    <p>${img.caption}</p>
+        // Create slides
+        const slideshow = document.getElementById('slideshow');
+        const dotsContainer = document.getElementById('dots');
+
+        photos.forEach((photo, index) => {
+            // Create slide
+            const slide = document.createElement('div');
+            slide.className = 'slide' + (index === 0 ? ' active' : '');
+            slide.innerHTML = `
+                <img src="${photo.file}" alt="${photo.caption}" onerror="this.src='https://via.placeholder.com/1920x1080/3d2817/ffd700?text=✨'">
+                <div class="slide-overlay">
+                    <h2>${photo.caption}</h2>
+                    <p>רון (3.5) ושירה (כמעט 3) - אמא אילנה ואבא עמית</p>
                 </div>
             `;
-            gallery.appendChild(item);
+            slideshow.appendChild(slide);
+
+            // Create dot
+            const dot = document.createElement('div');
+            dot.className = 'dot' + (index === 0 ? ' active' : '');
+            dot.onclick = () => goToSlide(index);
+            dotsContainer.appendChild(dot);
         });
 
-        // Lightbox functions
-        function openLightbox(src) {
-            document.getElementById('lightbox-img').src = src;
-            document.getElementById('lightbox').classList.add('active');
+        // Slideshow logic
+        let currentSlide = 0;
+        let isPlaying = true;
+        let slideInterval;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+
+            currentSlide = (n + slides.length) % slides.length;
+
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
         }
 
-        function closeLightbox() {
-            document.getElementById('lightbox').classList.remove('active');
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        function goToSlide(n) {
+            showSlide(n);
+            resetTimer();
+        }
+
+        function togglePlay() {
+            isPlaying = !isPlaying;
+            document.getElementById('playBtn').textContent = isPlaying ? '⏸' : '▶';
+            if (isPlaying) {
+                startTimer();
+            } else {
+                clearInterval(slideInterval);
+            }
+        }
+
+        function startTimer() {
+            slideInterval = setInterval(nextSlide, 5000); // 5 seconds per slide
+        }
+
+        function resetTimer() {
+            if (isPlaying) {
+                clearInterval(slideInterval);
+                startTimer();
+            }
         }
 
         // Audio player
         let audio = null;
-        function playStory() {
+        function toggleAudio() {
             if (audio && !audio.paused) {
                 audio.pause();
-                document.querySelector('.audio-btn').textContent = '🎵 האזן לסיפור (עברית)';
+                document.querySelector('.audio-btn').textContent = '🎵 השמע סיפור';
                 return;
             }
-            
+
             audio = new Audio('story-hebrew.mp3');
             audio.play().catch(e => {
                 console.log('Audio play failed:', e);
-                alert('האודיו יהיה זמין בקרוב! Audio coming soon');
+                alert('האודיו יהיה זמין בקרוב!');
             });
-            document.querySelector('.audio-btn').textContent = '⏸️ הפסק השמעה';
-            
+            document.querySelector('.audio-btn').textContent = '⏸️ הפסק סיפור';
+
             audio.onended = function() {
-                document.querySelector('.audio-btn').textContent = '🎵 האזן לסיפור (עברית)';
+                document.querySelector('.audio-btn').textContent = '🎵 השמע סיפור';
             };
         }
 
-        // Smooth scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+            if (e.key === ' ') {
                 e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
+                togglePlay();
+            }
         });
 
-        // Parallax effect
-        window.addEventListener('scroll', () => {
-            const scrolled = window.pageYOffset;
-            document.querySelector('.sun').style.transform = `translateX(-50%) translateY(${scrolled * 0.3}px)`;
+        // Touch/swipe support
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        slideshow.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
         });
+
+        slideshow.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 50) nextSlide();
+            if (touchEndX - touchStartX > 50) prevSlide();
+        });
+
+        // Start slideshow
+        startTimer();
     </script>
 </body>
 </html>
